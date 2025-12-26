@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dijital Sanat Arşivi</title>
+<style>
+body {
+margin: 0;
+background-color: #2b0a0a;
+color: #fff;
+font-family: "Poppins", sans-serif;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+h1 {
+margin: 30px 0 10px;
+font-weight: 500;
+color: #ffdddd;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 30px;
+max-width: 1000px;
+padding: 40px;
+}
+
+.card {
+width: 280px;
+height: 380px;
+perspective: 1000px;
+}
+
+.inner {
+position: relative;
+width: 100%;
+height: 100%;
+transition: transform 0.9s;
+transform-style: preserve-3d;
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+border: 2px solid #a34c4c;
+border-radius: 10px;
+}
+
+.card:hover .inner {
+transform: rotateY(180deg);
+}
+
+.front,
+.back {
+position: absolute;
+width: 100%;
+height: 100%;
+backface-visibility: hidden;
+border-radius: 10px;
+overflow: hidden;
+}
+
+.front img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.back {
+background: #3a0f0f;
+transform: rotateY(180deg);
+padding: 20px;
+box-sizing: border-box;
+}
+
+.back h3 {
+color: #ffb6b6;
+margin-top: 0;
+}
+
+.details-btn {
+background-color: #a34c4c;
+border: none;
+padding: 10px 16px;
+border-radius: 6px;
+color: white;
+cursor: pointer;
+margin-top: 15px;
+font-weight: bold;
+}
+
+.details-btn:hover {
+background-color: #c26161;
+}
+
+/* Popup */
+.popup {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+display: flex;
+align-items: center;
+justify-content: center;
+visibility: hidden;
+opacity: 0;
+transition: all 0.4s ease;
+}
+
+.popup.active {
+visibility: visible;
+opacity: 1;
+}
+
+.popup-content {
+background: #3a0f0f;
+padding: 30px;
+border-radius: 10px;
+width: 400px;
+color: #ffdddd;
+text-align: center;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.close-btn {
+background: #a34c4c;
+border: none;
+padding: 8px 14px;
+border-radius: 6px;
+color: white;
+cursor: pointer;
+margin-top: 20px;
+font-weight: bold;
+}
+
+.close-btn:hover {
+background: #c26161;
+}
+
+@media (max-width: 900px) {
+.gallery {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (max-width: 600px) {
+.gallery {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<h1>Dijital Sanat Arşivi</h1>
+<div class="gallery">
+<div class="card">
+<div class="inner">
+<div class="front">
+<img src="https://picsum.photos/id/1015/400/400" alt="Eser 1" />
+</div>
+<div class="back">
+<h3>Eser: Güneşin Doğuşu</h3>
+<p>Sanatçı: Ayşe Demir</p>
+<p>Yıl: 2023</p>
+<button class="details-btn" onclick="showDetails('Ayşe Demir', '1987 doğumlu çağdaş Türk ressamı. Eserlerinde ışık ve doğa temalarını işler.')">Detaylar</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="inner">
+<div class="front">
+<img src="https://picsum.photos/id/1025/400/400" alt="Eser 2" />
+</div>
+<div class="back">
+<h3>Eser: Deniz Rüyası</h3>
+<p>Sanatçı: Mehmet Kaya</p>
+<p>Yıl: 2022</p>
+<button class="details-btn" onclick="showDetails('Mehmet Kaya', '1981 doğumlu fotoğraf sanatçısı. Minimalist deniz manzaralarıyla tanınır.')">Detaylar</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="inner">
+<div class="front">
+<img src="https://picsum.photos/id/1035/400/400" alt="Eser 3" />
+</div>
+<div class="back">
+<h3>Eser: Yalnız Ağaç</h3>
+<p>Sanatçı: Elif Yılmaz</p>
+<p>Yıl: 2021</p>
+<button class="details-btn" onclick="showDetails('Elif Yılmaz', '1990 doğumlu illüstratör. Eserlerinde doğa ve insan ilişkisini duygusal bir dille anlatır.')">Detaylar</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2 id="artistName"></h2>
+<p id="artistBio"></p>
+<button class="close-btn" onclick="closePopup()">Kapat</button>
+</div>
+</div>
+
+<script>
+function showDetails(name, bio) {
+document.getElementById('artistName').textContent = name;
+document.getElementById('artistBio').textContent = bio;
+document.getElementById('popup').classList.add('active');
+}
+
+function closePopup() {
+document.getElementById('popup').classList.remove('active');
+}
+</script>
+</body>
+</html>
